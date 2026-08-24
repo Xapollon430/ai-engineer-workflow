@@ -30,6 +30,22 @@ Use to review changes since a fixed point such as a commit, branch, tag, or merg
 
 Invoke when reviewing a branch, PR, work-in-progress changes, or by asking to “review since X.”
 
+### `how`
+
+Use for codebase walkthroughs and architecture questions such as “how does this work?”, “where should this live?”, or “which package owns this?”. It explains runtime flow, key concepts, file ownership, and gotchas. It can also critique an architecture after explaining it.
+
+### `why`
+
+Use to investigate why code or architecture works a certain way. It searches source history and any available issue trackers, docs, chat, observability, error tracking, and analytics sources, then separates direct evidence from inference and documents gaps.
+
+### `bro`
+
+Use to restate the previous response in plain, concise language without jargon. This skill runs only when explicitly invoked.
+
+### `unslop`
+
+Always applies when editing prose. It removes common AI writing patterns, vague claims, puffery, filler, and unnecessary jargon while preserving meaning and adding a more natural voice.
+
 ### `wiki-ingest-source`
 
 Use when adding a clipped article, document, transcript, or source file from `raw/` to the local LLM wiki.
@@ -44,7 +60,7 @@ Keep all raw snapshots unchanged. Compare sources by canonical/normalized URL, s
 
 ## Repository rules
 
-- These six skills are the complete contents of this repository.
+- These ten skills are the complete contents of this repository.
 - Skill instructions live at `skills/<skill-directory>/SKILL.md`.
 - Keep operational metadata and usage guidance here in `README.md`.
 - Do not add `CLAUDE.md` or `AGENTS.md` files to this repository.
