@@ -1,6 +1,6 @@
 # ai-engineer-workflow
 
-A small collection of skills for work in this repository.
+A small collection of pi skills and extensions for engineering work.
 
 ## Skills
 
@@ -58,9 +58,25 @@ Use when reconciling new versions, changed titles, duplicate sources, conflictin
 
 Keep all raw snapshots unchanged. Compare sources by canonical/normalized URL, source ID, title, and content similarity. Preserve version history and conflicting claims rather than silently replacing older claims. Update related pages, `index.md`, and `log.md`. Health checks cover broken wiki links, orphan pages, duplicate concepts, stale claims, missing source index entries, unresolved conflicts, and unsupported claims. Automatically fix only safe link and metadata issues; report substantive judgment calls first.
 
+## Browser extension
+
+`extensions/browser` adds an opt-in Playwright browser to pi. It can navigate pages, inspect runtime state, click, fill forms, capture screenshots, and collect console and network output.
+
+Install its dependencies and browser binary:
+
+```bash
+cd extensions/browser
+npm install
+npx playwright-core install chromium
+```
+
+Then install or link the extension into pi's global extensions directory, run `/reload`, and enable it with `/browser on`.
+
+The extension is headless by default. Set `PI_BROWSER_HEADFUL=1` before starting pi to watch its Chromium window.
+
 ## Repository rules
 
-- These ten skills are the complete contents of this repository.
 - Skill instructions live at `skills/<skill-directory>/SKILL.md`.
+- The browser extension lives at `extensions/browser/`.
 - Keep operational metadata and usage guidance here in `README.md`.
 - Do not add `CLAUDE.md` or `AGENTS.md` files to this repository.
