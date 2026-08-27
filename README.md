@@ -34,6 +34,14 @@ Invoke when reviewing a branch, PR, work-in-progress changes, or by asking to �
 
 Use for codebase walkthroughs and architecture questions such as “how does this work?”, “where should this live?”, or “which package owns this?”. It explains runtime flow, key concepts, file ownership, and gotchas. It can also critique an architecture after explaining it.
 
+### `explain-diff-html`
+
+Use for rich explanations of code changes, diffs, branches, or PRs. It produces a self-contained interactive HTML file with diagrams and a multiple-choice quiz.
+
+### `explain-diff-notion`
+
+Use for rich explanations of code changes, diffs, branches, or PRs formatted as a Notion page. It requires the Notion MCP tools.
+
 ### `why`
 
 Use to investigate why code or architecture works a certain way. It searches source history and any available issue trackers, docs, chat, observability, error tracking, and analytics sources, then separates direct evidence from inference and documents gaps.
