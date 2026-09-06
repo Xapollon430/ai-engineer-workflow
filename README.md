@@ -1,6 +1,17 @@
 # ai-engineer-workflow
 
-A small collection of pi skills and extensions for engineering work.
+A small collection of pi skills, extensions, and subagents for engineering work.
+
+## Install
+
+```bash
+npm install
+pi install /absolute/path/to/ai-engineer-workflow
+```
+
+The package loads the local skills, `pi-web-access`, and the pinned `pi-subagents` extension, skills, and prompts. Run `/reload` after changing package resources in an active Pi session.
+
+Install this package instead of the standalone `npm:pi-subagents` and `npm:pi-web-access` packages. Remove standalone copies with `pi remove npm:pi-subagents` and `pi remove npm:pi-web-access` before installing this repository.
 
 ## Skills
 
@@ -38,14 +49,6 @@ Use for codebase walkthroughs and architecture questions such as “how does thi
 
 Use for rich explanations of code changes, diffs, branches, or PRs. It produces a self-contained interactive HTML file with diagrams and a multiple-choice quiz.
 
-### `why`
-
-Use to investigate why code or architecture works a certain way. It searches source history and any available issue trackers, docs, chat, observability, error tracking, and analytics sources, then separates direct evidence from inference and documents gaps.
-
-### `bro`
-
-Use to restate the previous response in plain, concise language without jargon. This skill runs only when explicitly invoked.
-
 ### `unslop`
 
 Always applies when editing prose. It removes common AI writing patterns, vague claims, puffery, filler, and unnecessary jargon while preserving meaning and adding a more natural voice.
@@ -62,25 +65,19 @@ Use when reconciling new versions, changed titles, duplicate sources, conflictin
 
 Keep all raw snapshots unchanged. Compare sources by canonical/normalized URL, source ID, title, and content similarity. Preserve version history and conflicting claims rather than silently replacing older claims. Update related pages, `index.md`, and `log.md`. Health checks cover broken wiki links, orphan pages, duplicate concepts, stale claims, missing source index entries, unresolved conflicts, and unsupported claims. Automatically fix only safe link and metadata issues; report substantive judgment calls first.
 
-## Browser extension
+## Web access
 
-`extensions/browser` adds an opt-in Playwright browser to pi. It can navigate pages, inspect runtime state, click, fill forms, capture screenshots, and collect console and network output.
+[`pi-web-access`](https://pi.dev/packages/pi-web-access) provides `web_search`, `source_check`, `fetch_content`, and `get_search_content`. These tools are active when Pi starts. Configure search providers and optional credentials in `~/.pi/web-search.json`.
 
-Install its dependencies and browser binary:
+This replaces the repository's Playwright browser extension. It handles web research and content extraction, but it does not automate page clicks, forms, or browser debugging.
 
-```bash
-cd extensions/browser
-npm install
-npx playwright-core install chromium
-```
+## Subagents
 
-Then install or link the extension into pi's global extensions directory, run `/reload`, and enable it with `/browser on`.
-
-The extension is headless by default. Set `PI_BROWSER_HEADFUL=1` before starting pi to watch its Chromium window.
+The workflow pins `pi-subagents` and exposes its built-in agents and prompt shortcuts. Its `researcher` agent can use the tools from `pi-web-access` for sourced internet research.
 
 ## Repository rules
 
 - Skill instructions live at `skills/<skill-directory>/SKILL.md`.
-- The browser extension lives at `extensions/browser/`.
+- Web access comes from the pinned `pi-web-access` package.
 - Keep operational metadata and usage guidance here in `README.md`.
 - Do not add `CLAUDE.md` or `AGENTS.md` files to this repository.
